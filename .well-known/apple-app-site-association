@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["MHV66PB5T3.fr.convoiapp.app"],
+        "components": [{ "/": "/convoi*" }, { "/": "/club*" }, { "/": "/amis*" }]
+      }
+    ]
+  }
+}
