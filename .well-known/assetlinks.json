@@ -4,7 +4,10 @@
     "target": {
       "namespace": "android_app",
       "package_name": "fr.convoi.app",
-      "sha256_cert_fingerprints": ["96:70:4A:C5:E1:88:5B:F4:DE:11:8A:02:2D:82:FF:1B:E8:07:39:B7:89:88:B7:78:6F:33:21:DD:F7:41:68:9A"]
+      "sha256_cert_fingerprints": [
+        "23:68:93:10:92:21:6D:74:EB:1C:FF:D4:CF:E7:55:59:6C:FC:5A:88:AD:BA:F8:A4:16:98:83:CE:07:96:87:66",
+        "96:70:4A:C5:E1:88:5B:F4:DE:11:8A:02:2D:82:FF:1B:E8:07:39:B7:89:88:B7:78:6F:33:21:DD:F7:41:68:9A"
+      ]
     }
   }
 ]
