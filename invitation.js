@@ -1,17 +1,15 @@
 // Page d'invitation de Convoi (convoi/, club/, amis/), ouverte par les liens que l'app partage (src/lib/invite.ts).
-// Android : ouvre Convoi, ou sa page Google Play s'il n'est pas installé. iPhone : Convoi n'est pas encore sur l'App
-// Store, la page explique Expo Go. Quand l'app déclare ce site (liens d'app), elle s'ouvre sans passer par ici.
+// Android : ouvre Convoi, ou sa page Google Play s'il n'est pas installé. iPhone : un bouton ouvre Convoi, un autre sa
+// page App Store. Quand l'app déclare ce site (liens d'app, prochaine version), elle s'ouvre sans passer par ici.
 (function () {
-  var PROJECT = '2feabc74-f3ae-46bd-8d6d-81566bed3630';
   var PACKAGE = 'fr.convoi.app';
   var PLAY = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
-  var EXPO_GO_IOS = 'https://apps.apple.com/app/expo-go/id982107779';
+  var APP_STORE = 'https://apps.apple.com/app/id6836798607';
 
   var screen = document.body.getAttribute('data-screen'); // convoi, club ou amis : l'écran de l'app à ouvrir
   var key = screen === 'amis' ? 'code' : 'join';
   var q = new URLSearchParams(location.search);
   var code = (q.get(key) || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-  var sdk = /^\d{2,3}$/.test(q.get('sdk') || '') ? q.get('sdk') : '58'; // version d'Expo de l'app, pour Expo Go
   var param = code ? key + '=' + code : '';
 
   var fr = /^fr/i.test(navigator.language || '');
@@ -22,8 +20,7 @@
 
   var openAndroid = 'intent://' + screen + (param ? '?' + param : '') + '#Intent;scheme=convoi;package=' + PACKAGE +
     ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end';
-  var openExpoGo = 'exp://u.expo.dev/' + PROJECT + '/--/' + screen + '?' + (param ? param + '&' : '') +
-    'channel-name=main&runtime-version=exposdk:' + sdk + '.0.0';
+  var openIos = 'convoi://' + screen + (param ? '?' + param : '');
 
   var titles = {
     convoi: t('Tu es invité dans un convoi', 'You’re invited to a convoy'),
@@ -66,18 +63,15 @@
       'Don’t have the app yet? The button opens Google Play. Once Convoi is installed, come back to this link, or enter the code in the app.',
     ), 'muted');
   } else if (ios) {
+    button(t('Ouvrir dans Convoi', 'Open in Convoi'), openIos);
+    button(t('Télécharger sur l’App Store', 'Download on the App Store'), APP_STORE, true);
     add('p', t(
-      'Convoi arrive bientôt sur l’App Store. En attendant, essaie-le gratuitement avec Expo Go :',
-      'Convoi is coming soon to the App Store. Meanwhile, try it for free with Expo Go:',
-    ));
-    button(t('1. Installer Expo Go', '1. Install Expo Go'), EXPO_GO_IOS, true);
-    button(t('2. Ouvrir Convoi dans Expo Go', '2. Open Convoi in Expo Go'), openExpoGo);
-    add('p', t(
-      'S’il reste bloqué au chargement : ferme complètement Expo Go et rouvre ce lien.',
-      'If it gets stuck loading: fully close Expo Go and open this link again.',
+      'Pas encore l’app ? Installe-la depuis l’App Store, puis reviens sur ce lien, ou entre le code dans l’app.',
+      'Don’t have the app yet? Install it from the App Store, then come back to this link, or enter the code in the app.',
     ), 'muted');
   } else {
     add('p', t('Ouvre ce lien sur ton téléphone.', 'Open this link on your phone.'));
+    button(t('Convoi sur l’App Store', 'Convoi on the App Store'), APP_STORE, true);
     button(t('Convoi sur Google Play', 'Convoi on Google Play'), PLAY, true);
   }
 })();
